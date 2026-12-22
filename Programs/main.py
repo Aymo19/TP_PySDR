@@ -2,10 +2,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 import sys
 
+#Premenne
 SIZE_X = 18
 SIZE_Y = 6
 
-#Premenne
 num_symbols = 1000
 
 SNR = float(sys.argv[1]) #dB
@@ -15,23 +15,21 @@ k = np.log2(M) #pocet bitov na symbol
 fc = 200e6 #200MHz
 Fs = 100e3 #100kHz
 N = 100
-duration = 1.0
-v_mph = 60 #mph
+v = 25  #m/s
 c = 3e8 #m/s
 #-------------------------------
 
-#random bits QPSK
+#random bits
 x_int = np.random.randint(0, M, num_symbols)
 
-#Mod
+#Modulacia
 if M == 2: #BPSK
-    x_degrees = x_int*180 + 180
-    x_radians = x_degrees*np.pi/180.0
-    x_symbols = np.cos(x_radians) + 1j*np.sin(x_radians)
+    x_degrees = x_int*180
 elif M == 4: #QPSK
     x_degrees = x_int*360/4.0 + 45
-    x_radians = x_degrees*np.pi/180.0
-    x_symbols = np.cos(x_radians) + 1j*np.sin(x_radians)
+
+x_radians = x_degrees*np.pi/180.0
+x_symbols = np.cos(x_radians) + 1j*np.sin(x_radians)
 
 #AWGN
 SNR_lin = 10.0 ** ((SNR+k) / 10.0)
@@ -45,8 +43,7 @@ odchylka = np.sqrt(Es / (SNR_lin * 2.0))
 
 n = np.random.normal(0,1, num_symbols) * odchylka + 1j*np.random.normal(0,1, num_symbols) *odchylka
 
-#Rayleigh
-v = v_mph * 0.44704 # mph -> m/s
+#Rayleigh + multipath
 fd = v * fc / c  
 
 t = np.arange(num_symbols) / Fs
@@ -70,7 +67,7 @@ h = (x + 1j * y) / np.sqrt(N)
 
 h = h / np.sqrt(np.mean(np.abs(h)**2))
 
-#Noisy channel
+#Kanál
 sn = x_symbols + n
 r = (h * x_symbols) + n 
 

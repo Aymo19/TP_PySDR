@@ -5,10 +5,13 @@ Dostupné digitálne modulácie:
 - QPSK
 
 Program bere dva argumenty
-- 1. je Eb/N0 alebo SNR v decibeloch
-- 2. počet modulačných stavov (2 alebo 4)
+- Eb/N0 alebo SNR v decibeloch
+- počet modulačných stavov (2 alebo 4)
 
 Zdroj: https://www.pysdr.org/
+
+Kontrolný hash SHA-256:
+b6747064b2a6dd95ce21899cbfa4a60ed8980b4819014b7a4fce0d849a599fb2
 
 ## Vzor výstupu programu
 ![picture](./Obrazy/Output_1_QPSK.png)
