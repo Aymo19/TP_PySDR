@@ -14,6 +14,13 @@ Kontrolný hash SHA-256 pre priečinok "Programs":
 
 b6747064b2a6dd95ce21899cbfa4a60ed8980b4819014b7a4fce0d849a599fb2
 
+## Ako spustiť main.py:
+```bash
+python3 main.py S M
+```
+S - SNR v dB
+M - počet modulačných symbolov (2 alebo 4)
+
 ## Vzor výstupu programu main.py
 ![picture](./Obrazy/Output_1_QPSK.png)
 
